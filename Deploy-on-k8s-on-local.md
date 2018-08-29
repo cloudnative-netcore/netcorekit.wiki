@@ -9,3 +9,5 @@
 ![Pods](https://image.ibb.co/n0JZV9/pods.png)
 # 5. Run TodoApp
 ![Todo List UI ](https://image.ibb.co/e3TOOU/todoUI.png)
+# 6. Delete system 
+* run command on the project `kubectl delete -f samples/TodoApi/k8s`
