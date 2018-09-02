@@ -64,6 +64,8 @@ If you run it on `Kubernetes`:
   }
 ```
 
+- Then press `F5`
+
 ## 3. Pub/Sub type
 - Open up the `netcore-kit.sln`
 - Start with 2 projects `NetCoreKit.Samples.TodoAPI` and `NetCoreKit.Samples.Notifier`
@@ -102,5 +104,5 @@ services.AddKafkaEventBus();
 ```
 
 
-- Press `F5`, then try to create the new project
+- Press `F5`, then try to create ` a new project` on the `OpenAPI UI`
 - See the subscriber work on the notifier.  
