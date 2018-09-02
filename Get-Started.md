@@ -67,13 +67,15 @@ If you run it on `Kubernetes`:
 ## 3. Pub/Sub type
 - Open up the `netcore-kit.sln`
 - Start with 2 projects `NetCoreKit.Samples.TodoAPI` and `NetCoreKit.Samples.Notifier`
-- Docker
+### Docker
 
 ```bash
 > docker run -d -p 2181:2181 -p 9092:9092 --env ADVERTISED_HOST=127.0.0.1 --env ADVERTISED_PORT=9092 spotify/kafka
 ```
 
-- Change settings for projects in `appsettings.json`
+### Change code and settings
+
+- Change `appsettings.json` for `NetCoreKit.Samples.TodoAPI` and `NetCoreKit.Samples.Notifier` as following
 
 ```json
   "EventBus": {
@@ -81,6 +83,24 @@ If you run it on `Kubernetes`:
     "Topic": "todolist"
   }
 ```
+
+- Change code for projects
+
+```csharp
+// publisher
+services.AddMiniService<TodoListDbContext>(
+	svc =>
+	{
+		  svc.AddKafkaEventBus();
+	}
+);
+```
+
+```csharp
+// subcriber
+services.AddKafkaEventBus();
+```
+
 
 - Press `F5`, then try to create the new project
 - See the subscriber work on the notifier.  
