@@ -81,8 +81,7 @@ If you run it on `Kubernetes`:
 
 ```json
   "EventBus": {
-    "Brokers": "127.0.0.1:9092",
-    "Topic": "todolist"
+    "Brokers": "127.0.0.1:9092"
   }
 ```
 
@@ -105,4 +104,11 @@ services.AddKafkaEventBus();
 
 
 - Press `F5`, then try to create ` a new project` on the `OpenAPI UI`
-- See the subscriber work on the notifier.  
+- See the subscriber work on the notifier. 
+
+**_Notes:_** To generating protobuf contract, please follow the guidance
+
+```bash
+> cd <to-root-of-project>
+> protoc samples\Contracts\protos\project.proto --csharp_out .\
+``` 
