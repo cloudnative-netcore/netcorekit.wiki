@@ -110,5 +110,5 @@ services.AddKafkaEventBus();
 
 ```bash
 > cd <to-root-of-project>
-> protoc samples\Contracts\protos\project.proto --csharp_out .\samples\Contracts
+> protoc samples\protos\project.proto --csharp_out .\samples\Contracts
 ``` 
