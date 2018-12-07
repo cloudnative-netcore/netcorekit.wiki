@@ -1,4 +1,4 @@
-# List of features
+# List of features in the miniservice template
 
 <table>
 	<thead>
@@ -13,7 +13,7 @@
       		<td align="center">1.</td>
       		<td>EfCore or MongoDb</td>
 			<td>Opt-in</td>
-			<td>Database Providers: Entity Framework(SQL Server, MySQL) and MongoDb</td>
+			<td>Database Providers: Entity Framework(SQL Server, MySQL, and SQLite) and MongoDb</td>
 		<td><a href="https://github.com/cloudnative-netcore/netcorekit/wiki/features-data-providers">link</a></td>
      	</tr>
 		<tr>
@@ -99,6 +99,41 @@
 			<td>Opt-in</td>
 			<td>Enable the profiler for WebAPI which is we can see how many seconds does it take to do the request to the WebAPI</td>
 			<td><a href="https://github.com/cloudnative-netcore/netcorekit/wiki/features-open-api-profiler">link</a></td>
+     	</tr>
+  	</tbody>
+</table>
+
+# Additional features 
+
+<table>
+	<thead>
+		<th>No.</th>
+    	<th>Feature</th>
+		<th>Type of feature</th>
+    	<th>Description</th>
+		<th>Guidance</th>
+  	</thead>
+  	<tbody>
+ 		<tr>
+      		<td align="center">14.</td>
+      		<td>In-Process Bus</td>
+			<td>Opt-in</td>
+			<td>Help to publish and subscribe the domain events in simplify cases</td>
+			<td><a href="https://github.com/cloudnative-netcore/netcorekit/wiki/features-in-process-bus">link</a></td>
+     	</tr>
+		<tr>
+      		<td align="center">15.</td>
+      		<td>Redis Bus</td>
+			<td>Opt-in</td>
+			<td>Help to publish and subscribe the domain events in high scalability style using Redis Broker</td>
+			<td><a href="https://github.com/cloudnative-netcore/netcorekit/wiki/features-redis-bus">link</a></td>
+     	</tr>
+		<tr>
+      		<td align="center">16.</td>
+      		<td>Kafka Bus</td>
+			<td>Opt-in</td>
+			<td>Help to publish and subscribe the domain events in high scalability style using Kafka Broker</td>
+			<td><a href="https://github.com/cloudnative-netcore/netcorekit/wiki/features-redis-bus">link</a></td>
      	</tr>
   	</tbody>
 </table>
