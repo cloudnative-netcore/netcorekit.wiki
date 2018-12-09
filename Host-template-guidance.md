@@ -1,4 +1,10 @@
-# List of features in the miniservice template
+# Templates
+
+- [x] Standard Template
+- [x] EfCore Template
+- [x] MongoDb Template
+
+# List of features in the templates
 
 <table>
 	<thead>
@@ -151,3 +157,139 @@
      	</tr>
   	</tbody>
 </table>
+
+# Order middlewares in AppBuilder
+
+1. Log exception handler
+
+```csharp
+app.UseMiddleware<LogHandlerMiddleware>();
+```
+
+2. Response cache
+
+```csharp
+app.UseResponseCaching();
+```
+
+3. Configure Exception handling
+
+```csharp
+if (env.IsDevelopment())
+{
+  app.UseDeveloperExceptionPage();
+  app.UseDatabaseErrorPage();
+
+  if (feature.IsEnabled("OpenApi:Profiler"))
+    app.UseMiniProfiler();
+}
+else
+{
+  app.UseExceptionHandler("/error");
+}
+app.UseExceptionHandlerCore();
+app.UseMiddleware<ErrorHandlerMiddleware>();
+```
+
+4. BeatPulse healthcheck and BeatPulse UI
+
+```csharp
+app
+  .UseBeatPulse(options =>
+  {
+    options.ConfigurePath("healthz") //default hc
+      .ConfigureTimeout(1500) // default -1 infinitely
+      .ConfigureDetailedOutput(true, true); //default (true,false)
+  })
+  .UseBeatPulseUI();
+```
+
+5. Miniprofiler on API
+
+```csharp
+if (feature.IsEnabled("OpenApi:Profiler"))
+  app.UseMiddleware<MiniProfilerMiddleware>();
+```
+
+6. liveness endpoint
+
+```csharp
+#pragma warning disable CS1998 // Async method lacks 'await' operators and will run synchronously
+  app.Map("/liveness", lapp => lapp.Run(async ctx => ctx.Response.StatusCode = 200));
+#pragma warning restore CS1998 // Async method lacks 'await' operators and will run synchronously
+```
+
+7. Re-configure the base path (need for hosting in sub-directory on Kubernetes)
+
+```csharp
+var basePath = config.GetBasePath();
+if (!string.IsNullOrEmpty(basePath))
+{
+  var logger = loggerFactory.CreateLogger("init");
+  logger.LogInformation($"Using PATH BASE '{basePath}'");
+  app.UsePathBase(basePath);
+}
+```
+
+8. ForwardHeaders
+
+```csharp
+if (!env.IsDevelopment())
+  app.UseForwardedHeaders();
+```
+
+9. Cors
+
+```csharp
+app.UseCors("CorsPolicy");
+```
+
+10. AuthN
+
+```csharp
+if (feature.IsEnabled("AuthN"))
+  app.UseAuthentication();
+```
+
+11. Mvc
+
+```csharp
+app.UseMvc();
+```
+
+12. Open API
+
+```csharp
+if (feature.IsEnabled("OpenApi"))
+  app.UseSwagger();
+
+if (feature.IsEnabled("OpenApi:OpenApiUI"))
+{
+  // to make it work, we need to create an application with swagger_app name
+  app.UseSwaggerUI(
+    c =>
+    {
+      var provider = app.ApplicationServices.GetRequiredService<IApiVersionDescriptionProvider>();
+      foreach (var description in provider.ApiVersionDescriptions)
+        c.SwaggerEndpoint(
+          $"{basePath}swagger/{description.GroupName}/swagger.json",
+          description.GroupName.ToUpperInvariant());
+
+      if (feature.IsEnabled("AuthN"))
+      {
+        c.OAuthClientId("swagger_id");
+        c.OAuthClientSecret("secret".Sha256());
+        c.OAuthAppName("swagger_app");
+        c.OAuth2RedirectUrl($"{config.GetExternalCurrentHostUri()}/swagger/oauth2-redirect.html");
+      }
+
+      if (feature.IsEnabled("OpenApi:Profiler"))
+        c.IndexStream = () =>
+          typeof(Infrastructure.AspNetCore.All.ServiceCollectionExtensions)
+            .GetTypeInfo()
+            .Assembly
+            .GetManifestResourceStream("NetCoreKit.Infrastructure.AspNetCore.All.Swagger.index.html");
+    });
+}
+```
+
