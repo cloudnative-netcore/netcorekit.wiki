@@ -118,13 +118,6 @@
 			<td>Expose <b>/healthz</b> endpoint so that the orchestrator like Docker Swarm or Kubernetes can check that to make sure the readiness of the application</td>
 			<td><a href="https://github.com/cloudnative-netcore/netcorekit/wiki/features-health">link</a></td>
      	</tr>
-		<tr>
-      		<td align="center">15.</td>
-      		<td>HealthUI</td>
-			<td>Opt-in</td>
-			<td>Look and feel for health check the endpoint with the fancy UI</td>
-			<td><a href="https://github.com/cloudnative-netcore/netcorekit/wiki/features-health-ui">link</a></td>
-     	</tr>
   	</tbody>
 </table>
 
@@ -167,6 +160,13 @@
 			<td>Support MessagePack for WebAPI</td>
 			<td><a href="https://github.com/cloudnative-netcore/netcorekit/wiki/features-messagepack">link</a></td>
      	</tr>
+		<tr>
+      		<td align="center">5.</td>
+      		<td>ResponseCompression</td>
+			<td>Opt-in</td>
+			<td>Support <a href="https://en.wikipedia.org/wiki/Brotli">brotli</a> compression standard</td>
+			<td><a href="https://github.com/cloudnative-netcore/netcorekit/wiki/features-response-compression">link</a></td>
+     	</tr>
   	</tbody>
 </table>
 
@@ -203,7 +203,7 @@ app.UseExceptionHandlerCore();
 app.UseMiddleware<ErrorHandlerMiddleware>();
 ```
 
-4. BeatPulse healthcheck and BeatPulse UI
+4. BeatPulse healthcheck
 
 ```csharp
 app
@@ -212,8 +212,7 @@ app
     options.ConfigurePath("healthz") //default hc
       .ConfigureTimeout(1500) // default -1 infinitely
       .ConfigureDetailedOutput(true, true); //default (true,false)
-  })
-  .UseBeatPulseUI();
+  });
 ```
 
 5. Miniprofiler on API
