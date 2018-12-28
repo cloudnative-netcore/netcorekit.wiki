@@ -1,8 +1,13 @@
 # Templates
 
-- [x] Standard Template
-- [x] EfCore Template
-- [x] MongoDb Template
+- Rest Template
+  - [x] Standard Template
+  - [x] EfCore Template
+  - [x] MongoDb Template
+- gRPC template
+  - [x] Standard gRPC Template
+  - [x] EfCore gRPC Template
+  - [x] MongoDb gPRC Template
 
 # List of features in the templates
 
@@ -154,6 +159,13 @@
 			<td>Opt-in</td>
 			<td>Help to publish and subscribe the domain events in high scalability style using Kafka Broker</td>
 			<td><a href="https://github.com/cloudnative-netcore/netcorekit/wiki/features-redis-bus">link</a></td>
+     	</tr>
+		<tr>
+      		<td align="center">4.</td>
+      		<td>MessagePack</td>
+			<td>Opt-in</td>
+			<td>Support MessagePack for WebAPI</td>
+			<td><a href="https://github.com/cloudnative-netcore/netcorekit/wiki/features-messagepack">link</a></td>
      	</tr>
   	</tbody>
 </table>
