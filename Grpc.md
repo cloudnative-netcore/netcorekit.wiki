@@ -1,0 +1,1 @@
+It's good to come up with the template like https://github.com/893949088/Grpc-MicroService 
