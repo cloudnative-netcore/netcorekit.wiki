@@ -1,5 +1,5 @@
 ### Other libs or stack
-- gRPC VS Code:
+- gRPC VS Code Extension:
   + https://github.com/bojand/gcall
   + https://github.com/jnewmano/grpc-json-proxy
   + https://jbrandhorst.com/post/grpc-json/
