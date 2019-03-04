@@ -1,4 +1,5 @@
 ### Other libs or stack
+- https://github.com/dotnetzoom/AspNetCore-WebApi-Course
 - gRPC VS Code Extension:
   + https://github.com/bojand/gcall
   + https://github.com/jnewmano/grpc-json-proxy
