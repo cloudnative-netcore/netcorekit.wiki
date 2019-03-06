@@ -1,5 +1,6 @@
 ### Other libs or stack
-- https://github.com/dotnetzoom/AspNetCore-WebApi-Course
+- https://github.com/arduosoft/RawCMS ==> entity/attribute for headless CMS
+- https://github.com/dotnetzoom/AspNetCore-WebApi-Course ==> good structure
 - gRPC VS Code Extension:
   + https://github.com/bojand/gcall
   + https://github.com/jnewmano/grpc-json-proxy
