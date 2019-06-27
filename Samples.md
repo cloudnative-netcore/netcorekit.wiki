@@ -1,1 +1,2 @@
 - https://github.com/MuseumofModernArt/collection
+- https://github.com/microsoft/sql-server-samples/blob/master/samples/databases/adventure-works/README.md
