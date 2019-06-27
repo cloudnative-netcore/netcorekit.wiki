@@ -1,2 +1,3 @@
 - https://github.com/MuseumofModernArt/collection
 - https://github.com/microsoft/sql-server-samples/blob/master/samples/databases/adventure-works/README.md
+- https://www.ntu.edu.sg/home/ehchua/programming/sql/sampledatabases.html
